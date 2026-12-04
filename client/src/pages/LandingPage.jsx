@@ -1,6 +1,7 @@
 import React from "react";
 import { useState } from "react";
 import Login from "../components/Login";
+import { AnimatePresence } from "motion/react";
 
 const destinations = [
   {
@@ -620,7 +621,15 @@ const Landing = () => {
         </div>
       </footer>
 
-      {isAuthOpen && <Login setIsAuthOpen={setIsAuthOpen} isSignUp={isSignUp} setIsSignUp={setIsSignUp}></Login>}
+      <AnimatePresence>
+        {isAuthOpen && (
+          <Login
+            setIsAuthOpen={setIsAuthOpen}
+            isSignUp={isSignUp}
+            setIsSignUp={setIsSignUp}
+          />
+        )}
+      </AnimatePresence>
     </main>
   );
 };
