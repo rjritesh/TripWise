@@ -5,6 +5,7 @@ import Dashboard from "./pages/Dashboard";
 import MyTrips from "./pages/MyTrips";
 import Explore from "./pages/Explore";
 import AIPlanner from "./pages/AIPlanner";
+import SavedPlaces from "./pages/SavedPlaces";
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
             <Route path="my-trips" element={<MyTrips />} />
             <Route path="explore" element={<Explore />} />
             <Route path="ai-planner" element={<AIPlanner />} />
+            <Route path="saved-places" element={<SavedPlaces />} />
           </Route>
           <Route
             path="/my-trips"
@@ -23,6 +25,7 @@ const App = () => {
           />
           <Route path="/explore" element={<Navigate to="/dashboard/explore" replace />} />
           <Route path ="/ai-planner" element={<Navigate to="/dashboard/ai-planner" replace />} />
+          <Route path="/saved-places" element={<Navigate to="/dashboard/saved-places" replace />} />
         </Routes>
       </BrowserRouter>
     </div>

@@ -289,6 +289,8 @@ const Dashboard = () => {
                             navigate("/dashboard/ai-planner");
                           } else if( item.label === "Explore") {
                             navigate("/dashboard/explore");
+                          } else if( item.label === "Saved Places") {
+                            navigate("/dashboard/saved-places");
                           }
                         }}
                         className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-[12px] font-semibold transition-all ${
