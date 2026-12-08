@@ -63,6 +63,12 @@ const navigation = [
     
     ],
   },
+  {
+    title: "Preferences",
+    items: [
+      { label: "Settings", icon: "settings" },
+    ]
+  }
 ];
 
 const activities = [
@@ -299,6 +305,9 @@ const Dashboard = () => {
                           else if( item.label === "Settings") {
                             navigate("/dashboard/settings");
                           }
+                          else if( item.label === "Collaborations") {  
+                          navigate("/dashboard/collaboration");
+                          }
                         }}
                         className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 cursor-pointer text-left text-[12px] font-semibold transition-all ${
                           isActive
@@ -327,24 +336,6 @@ const Dashboard = () => {
               </div>
             ))}
 
-            {/* SETTINGS */}
-            <div>
-              <p className="mb-4 px-3 text-[10px] font-bold uppercase tracking-[2px] text-[#A0ABB2]">
-                Preferences
-              </p>
-
-              <button
-                onClick={() => setActiveNav("Settings")}
-                className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-[12px] font-semibold transition ${
-                  activeNav === "Settings"
-                    ? "bg-[#263D4E] text-white"
-                    : "text-[#71818B] hover:bg-[#F2F5F6]"
-                }`}
-              >
-                <Icon name="settings" size={18} />
-                Settings
-              </button>
-            </div>
           </nav>
 
     

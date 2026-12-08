@@ -8,6 +8,7 @@ import AIPlanner from "./pages/AIPlanner";
 import SavedPlaces from "./pages/SavedPlaces";
 import BudgetExpenses from "./pages/BudgetExpenses";
 import Settings from "./pages/Settings";
+import Collaboration from "./pages/Collaboration";
 
 const App = () => {
   return (
@@ -21,7 +22,8 @@ const App = () => {
             <Route path="ai-planner" element={<AIPlanner />} />
             <Route path="saved-places" element={<SavedPlaces />} />
             <Route path="budget-expenses" element={<BudgetExpenses />} />
-            <Route path = "settings" element={<Settings />} />
+            <Route path ="settings" element={<Settings />} />
+            <Route path ="collaboration" element={<Collaboration />} />
           </Route>
           <Route
             path="/my-trips"
@@ -32,6 +34,7 @@ const App = () => {
           <Route path="/saved-places" element={<Navigate to="/dashboard/saved-places" replace />} />
           <Route path="/budget-expenses" element={<Navigate to="/dashboard/budget-expenses" replace />} />
           <Route path="/settings" element={<Navigate to="/dashboard/settings" replace />} />
+          <Route path="/collaboration" element={<Navigate to="/dashboard/collaboration" replace />} />
         </Routes>
       </BrowserRouter>
     </div>
