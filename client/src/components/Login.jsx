@@ -1,4 +1,3 @@
-
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
@@ -7,7 +6,7 @@ import { X, Plane, Eye, EyeOff } from "lucide-react";
 const Login = ({ setIsAuthOpen, setIsSignUp, isSignUp }) => {
   const [showPassword, setShowPassword] = React.useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = React.useState(false);
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   const handleClose = () => {
     setIsAuthOpen(false);
@@ -53,18 +52,14 @@ const Login = ({ setIsAuthOpen, setIsSignUp, isSignUp }) => {
 
         {/* Logo */}
         <div className="mb-7 flex items-center gap-2">
-      
-
-           <a href="#" className="flex shrink-0 items-center">
-     
-<img
-  src="logo.png"
-  alt="TripWise"
-  className="h-12 w-auto max-w-[110px] object-contain  sm:h-14"
-/>
-</a>
-</div>
-
+          <a href="#" className="flex shrink-0 items-center">
+            <img
+              src="logo.png"
+              alt="TripWise"
+              className="h-12 w-auto max-w-[110px] object-contain  sm:h-14"
+            />
+          </a>
+        </div>
 
         {/* Heading */}
         <div className="mb-7">
@@ -167,9 +162,7 @@ const Login = ({ setIsAuthOpen, setIsSignUp, isSignUp }) => {
 
                   <button
                     type="button"
-                    onClick={() =>
-                      setShowConfirmPassword(!showConfirmPassword)
-                    }
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="absolute right-4 top-1/2 -translate-y-1/2 text-[#718B9B] hover:text-[#263D4E]"
                   >
                     {showConfirmPassword ? (
@@ -200,9 +193,10 @@ const Login = ({ setIsAuthOpen, setIsSignUp, isSignUp }) => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="w-full rounded-xl bg-[#263D4E] py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#263D4E]/15 transition hover:bg-[#172936]"
-           onClick={()=>{
-            navigate('/dashboard');
-           }} >
+              onClick={() => {
+                navigate("/dashboard");
+              }}
+            >
               {isSignUp ? "Create Account" : "Sign In"}
             </motion.button>
           </motion.form>
@@ -210,9 +204,7 @@ const Login = ({ setIsAuthOpen, setIsSignUp, isSignUp }) => {
 
         {/* Login / Signup Toggle */}
         <div className="mt-7 text-center text-sm text-[#718B9B]">
-          {isSignUp
-            ? "Already have an account?"
-            : "Don't have an account?"}
+          {isSignUp ? "Already have an account?" : "Don't have an account?"}
 
           <button
             type="button"
