@@ -52,7 +52,7 @@ const navigation = [
       { label: "Explore", icon: "compass" },
       { label: "AI Planner", icon: "sparkles" },
       { label: "Saved Places", icon: "bookmark" },
-      { label: "Settings", icon: "settings" },
+
     ],
   },
   {
@@ -296,8 +296,11 @@ const Dashboard = () => {
                           else if( item.label === "Budget & Expenses") {
                             navigate("/dashboard/budget-expenses");
                           }
+                          else if( item.label === "Settings") {
+                            navigate("/dashboard/settings");
+                          }
                         }}
-                        className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-[12px] font-semibold transition-all ${
+                        className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 cursor-pointer text-left text-[12px] font-semibold transition-all ${
                           isActive
                             ? "bg-[#263D4E] text-white shadow-lg shadow-[#263D4E]/10"
                             : "text-[#71818B] hover:bg-[#F2F5F6] hover:text-[#263D4E]"
