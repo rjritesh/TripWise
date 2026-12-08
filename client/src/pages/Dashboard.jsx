@@ -52,6 +52,7 @@ const navigation = [
       { label: "Explore", icon: "compass" },
       { label: "AI Planner", icon: "sparkles" },
       { label: "Saved Places", icon: "bookmark" },
+      { label: "Settings", icon: "settings" },
     ],
   },
   {
@@ -59,7 +60,7 @@ const navigation = [
     items: [
       { label: "Budget & Expenses", icon: "wallet" },
       { label: "Collaborations", icon: "users" },
-      { label: "Notifications", icon: "bell", count: "3" },
+    
     ],
   },
 ];
@@ -292,6 +293,9 @@ const Dashboard = () => {
                           } else if( item.label === "Saved Places") {
                             navigate("/dashboard/saved-places");
                           }
+                          else if( item.label === "Budget & Expenses") {
+                            navigate("/dashboard/budget-expenses");
+                          }
                         }}
                         className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-[12px] font-semibold transition-all ${
                           isActive
@@ -340,26 +344,7 @@ const Dashboard = () => {
             </div>
           </nav>
 
-          {/* AI PROMO */}
-          <div className="mt-5 shrink-0 rounded-2xl bg-[#F1F5F6] p-4">
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#718B9B]">
-              <Icon name="sparkles" size={19} />
-            </div>
-
-            <h3 className="text-xs font-bold">Travel smarter with AI</h3>
-
-            <p className="mt-2 text-[10px] leading-5 text-[#82919A]">
-              Create personalized travel plans with your AI assistant.
-            </p>
-
-            <button
-              onClick={() => setActiveNav("AI Planner")}
-              className="mt-3 flex items-center gap-2 text-[10px] font-bold text-[#263D4E]"
-            >
-              Explore AI Planner
-              <Icon name="arrow" size={13} />
-            </button>
-          </div>
+    
 
           {/* FIXED PROFILE AREA */}
           <div className="mt-5 flex shrink-0 items-center gap-3 border-t border-[#E8EDF0] pt-5">
