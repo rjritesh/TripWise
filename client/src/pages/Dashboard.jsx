@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { useLocation, useNavigate, useOutlet } from "react-router-dom";
+import { Link, useLocation, useNavigate, useOutlet } from "react-router-dom";
 
 const trips = [
   {
@@ -266,9 +266,9 @@ const Dashboard = () => {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#263D4E] text-white">
               <Icon name="plane" size={21} />
             </div>
-            <span className="text-[22px] font-bold tracking-tight">
+            <Link to="/" className="text-[22px] font-bold tracking-tight cursor-pointer">
               TripWise<span className="text-[#718B9B]">.</span>
-            </span>
+            </Link>
           </a>
 
           {/* NAVIGATION */}
