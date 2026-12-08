@@ -1,61 +1,7 @@
 
-import React from "react";
 import { motion, useReducedMotion } from "motion/react";
-
-const trips = [
-  {
-    id: 1,
-    name: "Paris Getaway",
-    location: "Paris, France",
-    dates: "12 – 18 Dec, 2026",
-    duration: "6 Days",
-    travelers: 3,
-    status: "Upcoming",
-    budget: "$2,400",
-    image:
-      "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=900",
-    initials: ["R", "A", "S"],
-  },
-  {
-    id: 2,
-    name: "Bali Adventure",
-    location: "Bali, Indonesia",
-    dates: "05 – 12 Jan, 2027",
-    duration: "7 Days",
-    travelers: 2,
-    status: "Planning",
-    budget: "$1,800",
-    image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900",
-    initials: ["R", "A"],
-  },
-  {
-    id: 3,
-    name: "Kyoto Exploration",
-    location: "Kyoto, Japan",
-    dates: "20 – 26 Mar, 2027",
-    duration: "6 Days",
-    travelers: 2,
-    status: "Planning",
-    budget: "$2,100",
-    image:
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900",
-    initials: ["R", "M"],
-  },
-  {
-    id: 4,
-    name: "New York Escape",
-    location: "New York, USA",
-    dates: "10 – 15 Oct, 2026",
-    duration: "5 Days",
-    travelers: 1,
-    status: "Completed",
-    budget: "$1,600",
-    image:
-      "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=900",
-    initials: ["R"],
-  },
-];
+import { Link } from "react-router-dom";
+import { trips } from "../data/trips";
 
 const filters = ["All Trips", "Upcoming", "Planning", "Completed"];
 
@@ -150,10 +96,10 @@ const MyTrips = () => {
           className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4"
         >
           {[
-            { label: "Total Trips", value: "12", detail: "All your adventures", icon: "map" },
-            { label: "Upcoming", value: "02", detail: "Trips on the horizon", icon: "calendar" },
-            { label: "Planning", value: "03", detail: "Trips in progress", icon: "plus" },
-            { label: "Completed", value: "07", detail: "Memories made", icon: "users" },
+            { label: "Total Trips", value: trips.length, detail: "All your adventures", icon: "map" },
+            { label: "Upcoming", value: trips.filter((trip) => trip.status === "Upcoming").length, detail: "Trips on the horizon", icon: "calendar" },
+            { label: "Planning", value: trips.filter((trip) => trip.status === "Planning").length, detail: "Trips in progress", icon: "plus" },
+            { label: "Completed", value: trips.filter((trip) => trip.status === "Completed").length, detail: "Memories made", icon: "users" },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -165,7 +111,9 @@ const MyTrips = () => {
                   <Icon name={stat.icon} />
                 </div>
               </div>
-              <h2 className="text-3xl font-bold text-[#172936]">{stat.value}</h2>
+              <h2 className="text-3xl font-bold text-[#172936]">
+                {String(stat.value).padStart(2, "0")}
+              </h2>
               <p className="mt-1 text-xs text-[#91A2AC]">{stat.detail}</p>
             </div>
           ))}
@@ -316,10 +264,13 @@ const MyTrips = () => {
                 </div>
 
                 {/* Action */}
-                <button className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DCE5E9] py-3 text-sm font-semibold text-[#405969] transition hover:border-[#263D4E] hover:bg-[#263D4E] hover:text-white">
+                <Link
+                  to={`/dashboard/my-trips/${trip.id}`}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DCE5E9] py-3 text-sm font-semibold text-[#405969] transition hover:border-[#263D4E] hover:bg-[#263D4E] hover:text-white"
+                >
                   View Trip
                   <Icon name="arrow" size={16} />
-                </button>
+                </Link>
               </div>
             </motion.article>
           ))}
