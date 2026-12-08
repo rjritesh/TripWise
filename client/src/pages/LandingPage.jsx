@@ -150,234 +150,239 @@ const Landing = () => {
     <main className="min-h-screen w-full overflow-hidden bg-white text-[#252525]">
 
       {/* HERO SECTION */}
-      <div
-        className="relative w-full overflow-hidden bg-cover bg-center"
-        style={{
-          backgroundImage: `
-            linear-gradient(
-              rgba(255, 255, 255, 0.88),
-              rgba(255, 255, 255, 0.30)
-            ),
-            url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=2000')
-          `,
+     
+<div
+  className="relative w-full overflow-hidden bg-cover bg-center"
+  style={{
+    backgroundImage: `
+      linear-gradient(
+        rgba(255, 255, 255, 0.88),
+        rgba(255, 255, 255, 0.30)
+      ),
+      url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=2000')
+    `,
+  }}
+>
+  <div className="absolute inset-0 backdrop-blur-[1px]" />
+
+  <div className="relative z-10">
+
+    {/* NAVBAR */}
+    <motion.nav
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -25 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      className="mx-auto flex w-full max-w-[1300px] items-center justify-between gap-4 px-4 py-4 sm:px-8 sm:py-5 lg:px-14 lg:py-6"
+    >
+      {/* LOGO */}
+      <a href="#" className="flex shrink-0 items-center">
+        <img
+          src="logo.png"
+          alt="TripWise"
+          className="h-11 w-auto max-w-[155px] object-contain  sm:h-12 sm:max-w-[175px] lg:h-14 lg:max-w-[190px]"
+        />
+      </a>
+
+      {/* DESKTOP NAVIGATION */}
+      <div className="hidden items-center gap-6 text-sm font-medium text-[#172936] md:flex lg:gap-10">
+        {[
+          ["Home", "#"],
+          ["Tools", "#features"],
+          ["About Us", "#about"],
+          ["How it works", "#how-it-works"],
+        ].map(([label, href]) => (
+          <motion.a
+            key={label}
+            href={href}
+            whileHover={{ y: -2, opacity: 0.65 }}
+            transition={{ duration: 0.2 }}
+            className="whitespace-nowrap"
+          >
+            {label}
+          </motion.a>
+        ))}
+      </div>
+
+      {/* SIGN IN */}
+      <motion.button
+        whileHover={{ scale: 1.04, y: -2 }}
+        whileTap={{ scale: 0.96 }}
+        className="shrink-0 cursor-pointer rounded-xl bg-[#263d4e] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(23,41,54,0.16)] transition hover:bg-[#172d3d] sm:px-6 sm:py-3 sm:text-sm"
+        onClick={openAuthModel}
+      >
+        Sign In
+      </motion.button>
+    </motion.nav>
+
+    {/* HERO */}
+    <section className="mx-auto flex max-w-[1050px] flex-col items-center px-4 pb-12 pt-10 text-center sm:px-6 sm:pb-16 sm:pt-14 lg:pt-16">
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={containerAnimation}
+        className="w-full"
+      >
+        <motion.h1
+          variants={fadeUp}
+          className="text-3xl font-extrabold leading-[1.2] tracking-tight text-[#101c25] sm:text-5xl md:text-6xl lg:text-[66px]"
+        >
+          Plan your Travel with AI
+          <motion.span
+            animate={
+              shouldReduceMotion
+                ? {}
+                : { rotate: [0, 15, -10, 0] }
+            }
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              repeatDelay: 2,
+            }}
+            className="ml-2 inline-block text-[#263d4e]"
+          >
+            ✦
+          </motion.span>
+        </motion.h1>
+
+        <motion.p
+          variants={fadeUp}
+          className="mx-auto mt-4 max-w-[650px] text-sm font-medium leading-relaxed text-[#142936] sm:mt-5 sm:text-lg md:text-xl"
+        >
+          Experience a smarter way to explore the world with AI-powered
+          planning built around your interests.
+        </motion.p>
+      </motion.div>
+
+      {/* SEARCH */}
+      <motion.form
+        initial="hidden"
+        animate="visible"
+        variants={fadeUp}
+        transition={{ delay: 0.35 }}
+        whileHover={shouldReduceMotion ? {} : { y: -3 }}
+        className="mt-12 flex w-full max-w-[800px] items-center gap-2 rounded-2xl border border-white/80 bg-white/95 p-1.5 shadow-[0_10px_30px_rgba(15,35,50,0.12)] backdrop-blur-xl sm:mt-16 sm:gap-3 sm:rounded-[24px] sm:p-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          document.getElementById("discover")?.scrollIntoView({
+            behavior: "smooth",
+          });
         }}
       >
-        <div className="absolute inset-0 backdrop-blur-[1px]" />
+        <span className="pl-2 text-2xl font-light text-gray-700 sm:pl-3 sm:text-3xl">
+          +
+        </span>
 
-        <div className="relative z-10">
+        <input
+          type="text"
+          placeholder="Where do you want to go?"
+          className="min-w-0 flex-1 bg-transparent px-1 py-3 text-xs text-gray-800 outline-none placeholder:text-gray-500 sm:px-2 sm:text-base"
+        />
 
-          {/* NAVBAR */}
-          <motion.nav
-            initial={shouldReduceMotion ? false : { opacity: 0, y: -25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="mx-auto flex max-w-[1300px] items-center justify-between px-5 py-7 sm:px-10 lg:px-14"
-          >
-            <a
-              href="#"
-              className="text-2xl font-black italic tracking-tight text-[#172936]"
-            >
-              TripWise
-            </a>
+        <button
+          type="button"
+          aria-label="Voice search"
+          className="hidden px-2 text-xl text-gray-700 sm:block"
+        >
+          ♩
+        </button>
 
-            <div className="hidden items-center gap-10 text-sm font-medium text-[#172936] md:flex">
-              {[
-                ["Home", "#"],
-                ["Tools", "#features"],
-                ["About Us", "#about"],
-                ["How it works", "#how-it-works"],
-              ].map(([label, href]) => (
-                <motion.a
-                  key={label}
-                  href={href}
-                  whileHover={{ y: -2, opacity: 0.65 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {label}
-                </motion.a>
-              ))}
-            </div>
+        <motion.button
+          type="submit"
+          aria-label="Search destinations"
+          whileHover={{ scale: 1.08, rotate: -5 }}
+          whileTap={{ scale: 0.9 }}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#263d4e] text-xl text-white shadow-sm sm:h-12 sm:w-12 sm:rounded-2xl sm:text-2xl"
+        >
+          ↑
+        </motion.button>
+      </motion.form>
 
-            <motion.button
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.96 }}
-              className="cursor-pointer rounded-2xl bg-[#263d4e] px-6 py-3 text-sm font-semibold text-white shadow-lg"
-              onClick={openAuthModel}
-            >
-              Sign In
-            </motion.button>
-          </motion.nav>
+      {/* POPULAR DESTINATIONS */}
+      <div id="discover" className="mt-8 w-full max-w-[800px] text-left sm:mt-10">
 
-          {/* HERO */}
-          <section className="mx-auto flex max-w-[1050px] flex-col items-center px-5 pb-16 pt-12 text-center sm:pt-16">
+        <motion.h2
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeUp}
+          className="mb-5 text-lg font-bold text-white drop-shadow-md sm:mb-6 sm:text-xl"
+        >
+          Popular Destinations
+        </motion.h2>
 
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={containerAnimation}
-            >
-              <motion.h1
-                variants={fadeUp}
-                className="text-4xl font-extrabold leading-tight tracking-tight text-[#101c25] sm:text-5xl md:text-6xl lg:text-[66px]"
-              >
-                Plan your Travel with AI
-                <motion.span
-                  animate={
-                    shouldReduceMotion
-                      ? {}
-                      : { rotate: [0, 15, -10, 0] }
-                  }
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    repeatDelay: 2,
-                  }}
-                  className="ml-2 inline-block text-[#263d4e]"
-                >
-                  ✦
-                </motion.span>
-              </motion.h1>
-
-              <motion.p
-                variants={fadeUp}
-                className="mx-auto mt-5 max-w-[650px] text-base font-medium leading-relaxed text-[#142936] sm:text-xl"
-              >
-                Experience a smarter way to explore the world with AI-powered
-                planning built around your interests.
-              </motion.p>
-            </motion.div>
-
-            {/* SEARCH */}
-            <motion.form
-              initial="hidden"
-              animate="visible"
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={containerAnimation}
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
+        >
+          {destinations.map((place) => (
+            <motion.article
+              key={place.name}
               variants={fadeUp}
-              transition={{ delay: 0.35 }}
-              whileHover={
-                shouldReduceMotion ? {} : { y: -3 }
-              }
-              className="mt-20 flex w-full max-w-[800px] items-center gap-3 rounded-[24px] border border-white/70 bg-white/95 p-2 shadow-[0_15px_45px_rgba(15,35,50,0.20)] backdrop-blur-xl sm:mt-24"
-              onSubmit={(e) => {
-                e.preventDefault();
-                document.getElementById("discover")?.scrollIntoView({
-                  behavior: "smooth",
-                });
-              }}
+              whileHover={shouldReduceMotion ? {} : { y: -7, scale: 1.01 }}
+              transition={{ duration: 0.3 }}
+              className="group min-w-0 rounded-[20px] border border-white/80 bg-white p-3 shadow-[0_8px_25px_rgba(15,35,50,0.12)] transition-shadow hover:shadow-[0_14px_32px_rgba(15,35,50,0.17)] sm:rounded-[23px]"
             >
-              <span className="pl-3 text-3xl font-light text-gray-700">+</span>
+              <div className="relative overflow-hidden rounded-[16px]">
+                <motion.img
+                  src={place.image}
+                  alt={place.name}
+                  className="h-48 w-full object-cover sm:h-[175px]"
+                  whileHover={shouldReduceMotion ? {} : { scale: 1.07 }}
+                  transition={{ duration: 0.6 }}
+                />
 
-              <input
-                type="text"
-                placeholder="Where do you want to go?"
-                className="min-w-0 flex-1 bg-transparent px-2 py-3 text-sm text-gray-800 outline-none placeholder:text-gray-500 sm:text-base"
-              />
+                <button
+                  aria-label={`Save ${place.name}`}
+                  className="absolute right-3 top-3 rounded-full bg-black/20 p-2 text-xl text-white backdrop-blur-sm"
+                >
+                  ♧
+                </button>
+              </div>
 
-              <button
-                type="button"
-                aria-label="Voice search"
-                className="hidden px-2 text-xl text-gray-700 sm:block"
-              >
-                ♩
-              </button>
+              <h3 className="mt-3 text-lg font-bold tracking-tight text-[#111827] sm:text-xl">
+                {place.name}
+                <span className="ml-1 font-medium">
+                  , {place.country}
+                </span>
+              </h3>
+
+              <p className="mt-2 text-xs text-gray-500">
+                {place.label} ✧
+              </p>
 
               <motion.button
-                type="submit"
-                aria-label="Search destinations"
-                whileHover={{ scale: 1.08, rotate: -5 }}
-                whileTap={{ scale: 0.9 }}
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#263d4e] text-2xl text-white shadow-md"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={openAuthModel}
+                className="mt-3 w-full rounded-xl border border-[#172d3d] bg-[#30475a] py-2 text-sm font-medium text-white transition hover:bg-[#172d3d]"
               >
-                ↑
+                Plan a trip
               </motion.button>
-            </motion.form>
-
-            {/* POPULAR DESTINATIONS */}
-            <div id="discover" className="mt-7 w-full max-w-[800px] text-left">
-              <motion.h2
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-                variants={fadeUp}
-                className="mb-6 text-xl font-bold text-white drop-shadow-md"
-              >
-                Popular Destinations
-              </motion.h2>
-
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.15 }}
-                variants={containerAnimation}
-                className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-              >
-                {destinations.map((place) => (
-                  <motion.article
-                    key={place.name}
-                    variants={fadeUp}
-                    whileHover={
-                      shouldReduceMotion
-                        ? {}
-                        : { y: -9, scale: 1.015 }
-                    }
-                    transition={{ duration: 0.3 }}
-                    className="group rounded-[23px] border border-white/70 bg-white p-3 shadow-[0_12px_35px_rgba(15,35,50,0.20)]"
-                  >
-                    <div className="relative overflow-hidden rounded-[17px]">
-                      <motion.img
-                        src={place.image}
-                        alt={place.name}
-                        className="h-[175px] w-full object-cover"
-                        whileHover={
-                          shouldReduceMotion ? {} : { scale: 1.07 }
-                        }
-                        transition={{ duration: 0.6 }}
-                      />
-
-                      <button
-                        aria-label={`Save ${place.name}`}
-                        className="absolute right-3 top-3 rounded-full bg-black/10 p-2 text-xl text-white backdrop-blur-sm"
-                      >
-                        ♧
-                      </button>
-                    </div>
-
-                    <h3 className="mt-3 text-xl font-bold tracking-tight text-[#111827]">
-                      {place.name}
-                      <span className="ml-1 font-medium">
-                        , {place.country}
-                      </span>
-                    </h3>
-
-                    <p className="mt-2 text-xs text-gray-500">
-                      {place.label} ✧
-                    </p>
-
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={openAuthModel}
-                      className="mt-3 w-full rounded-xl border border-[#172d3d] bg-[#30475a] py-2 text-sm font-medium text-white transition hover:bg-[#172d3d]"
-                    >
-                      Plan a trip
-                    </motion.button>
-                  </motion.article>
-                ))}
-              </motion.div>
-            </div>
-
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              transition={{ delay: 0.7 }}
-              className="mt-12 flex items-center gap-2 text-xs font-medium tracking-wide text-white"
-            >
-              <span className="h-2 w-2 rounded-full bg-white" />
-              YOUR NEXT ADVENTURE STARTS HERE
-            </motion.div>
-          </section>
-        </div>
+            </motion.article>
+          ))}
+        </motion.div>
       </div>
+
+      {/* BOTTOM TAGLINE */}
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeUp}
+        transition={{ delay: 0.7 }}
+        className="mt-10 flex items-center gap-2 text-[10px] font-medium tracking-wider text-white sm:mt-12 sm:text-xs"
+      >
+        <span className="h-2 w-2 rounded-full bg-white" />
+        YOUR NEXT ADVENTURE STARTS HERE
+      </motion.div>
+
+    </section>
+  </div>
+</div>
+
 
       {/* WHY TRIPWISE */}
       <motion.section
@@ -788,12 +793,13 @@ const Landing = () => {
           <div className="grid gap-12 border-b border-gray-200 pb-14 sm:grid-cols-2 lg:grid-cols-4">
 
             <div className="lg:col-span-2">
-              <a
-                href="#"
-                className="text-3xl font-black italic tracking-tight text-[#172936]"
-              >
-                TripWise
-              </a>
+               <a href="#" className="flex shrink-0 items-center">
+        <img
+          src="logo.png"
+          alt="TripWise"
+          className="h-11 w-auto max-w-[155px] object-contain  sm:h-12 sm:max-w-[175px] lg:h-14 lg:max-w-[190px]"
+        />
+      </a>
 
               <p className="mt-5 max-w-[350px] text-sm leading-7 text-gray-500">
                 A smarter way to discover the world, plan meaningful journeys

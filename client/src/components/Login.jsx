@@ -53,14 +53,18 @@ const Login = ({ setIsAuthOpen, setIsSignUp, isSignUp }) => {
 
         {/* Logo */}
         <div className="mb-7 flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#263D4E] text-white">
-            <Plane size={21} />
-          </div>
+      
 
-          <span className="text-xl font-bold tracking-tight text-[#172936]">
-            TripWise
-          </span>
-        </div>
+           <a href="#" className="flex shrink-0 items-center">
+     
+<img
+  src="logo.png"
+  alt="TripWise"
+  className="h-12 w-auto max-w-[110px] object-contain  sm:h-14"
+/>
+</a>
+</div>
+
 
         {/* Heading */}
         <div className="mb-7">
