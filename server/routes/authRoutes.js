@@ -1,0 +1,64 @@
+const express = require('express')
+const validator = require('validator')
+const bcrypt = require('bcryptjs')
+const User = require('../models/User')
+
+const router = express.Router()
+
+router.post('/signup', async (req, res) => {
+  try {
+    // Check required fields
+    if (!req.body.name || !req.body.email || !req.body.password) {
+      return res.status(400).json({
+        message: 'Required fields are missing'
+      })
+    }
+
+    // Validate email
+    if (!validator.isEmail(req.body.email)) {
+      return res.status(400).json({
+        message: 'Email is not valid'
+      })
+    }
+
+    // Validate password strength
+    if (!validator.isStrongPassword(req.body.password)) {
+      return res.status(400).json({
+        message: 'Password is not valid!'
+      })
+    }
+
+    // Check existing user
+    const existingUser = await User.findOne({
+      email: req.body.email
+    })
+
+    if (existingUser) {
+      return res.status(409).json({
+        message: 'User already exists'
+      })
+    }
+
+    // Hash password
+    const hashedPassword = await bcrypt.hash(req.body.password, 10)
+
+    // Create user
+    await User.create({
+      name: req.body.name,
+      email: req.body.email,
+      password: hashedPassword
+    })
+
+    return res.status(201).json({
+      message: 'Signup successful'
+    })
+  } catch (error) {
+    console.error(error)
+
+    return res.status(500).json({
+      message: 'Something went wrong'
+    })
+  }
+})
+
+module.exports = router
