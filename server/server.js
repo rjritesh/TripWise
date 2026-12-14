@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
-
+const connectDb = require('./config/db');
+require('dotenv').config();
 
 const app = express();
 app.use(cors());
@@ -15,6 +16,8 @@ app.get("/api/trips", ( req, res)=>{
     res.send({trips: ["Trip 1", "Trip 2", "Trip 3"] })
 })
 
-app.listen(5001, ()=>{
-    console.log('Backend server is running on port 5001')
-})
+connectDb().then(() => {
+    app.listen(5001, ()=>{
+        console.log('Backend server is running on port 5001')
+    })
+});
