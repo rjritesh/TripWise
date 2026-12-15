@@ -2,7 +2,7 @@ const express = require('express')
 const validator = require('validator')
 const bcrypt = require('bcryptjs')
 const User = require('../models/User')
-
+const jwt = require('jsonwebtoken')
 const router = express.Router()
 
 router.post('/signup', async (req, res) => {
@@ -88,8 +88,16 @@ router.post('/login', async (req, res) => {
         message: 'Invalid password'
       })
     }
+
+    const token = jwt.sign(
+      { userId: existingUser._id },
+      process.env.JWT_SECRET,
+      { expiresIn: '1h' }
+    )
+
     return res.status(200).json({
-      message: 'Login successful'
+      message: 'Login successful',
+      token : token,
     })
   } catch (error) {
     console.error(error)
