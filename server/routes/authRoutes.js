@@ -5,17 +5,18 @@ const User = require('../models/User')
 
 const router = express.Router()
 
+
 router.post('/signup', async (req, res) => {
   try {
     // Check required fields
-    if (!req.body.name || !req.body.email || !req.body.password) {
+    if (!req.body.name || !req.body.emailId || !req.body.password) {
       return res.status(400).json({
         message: 'Required fields are missing'
       })
     }
 
     // Validate email
-    if (!validator.isEmail(req.body.email)) {
+    if (!validator.isEmail(req.body.emailId)) {
       return res.status(400).json({
         message: 'Email is not valid'
       })
@@ -30,7 +31,7 @@ router.post('/signup', async (req, res) => {
 
     // Check existing user
     const existingUser = await User.findOne({
-      email: req.body.email
+      email: req.body.emailId
     })
 
     if (existingUser) {
@@ -45,7 +46,7 @@ router.post('/signup', async (req, res) => {
     // Create user
     await User.create({
       name: req.body.name,
-      email: req.body.email,
+      emailId: req.body.emailId,
       password: hashedPassword
     })
 
