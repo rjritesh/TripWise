@@ -10,6 +10,7 @@ app.use(express.json())
 const authRouter = require('./routes/authRoutes')
 
 app.use('/api/auth', authRouter)
+app.use('/api/login', authRouter)
 
 app.get('/', (req, res) => {
   res.send('Backend server is running')
