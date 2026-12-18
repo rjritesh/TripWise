@@ -103,7 +103,6 @@ router.post('/login', async (req, res) => {
       path: '/'
     })
 
-    
     return res.status(200).json({
       message: 'Login successful',
       token: token
@@ -113,6 +112,21 @@ router.post('/login', async (req, res) => {
     return res.status(500).json({
       message: 'Something went wrong'
     })
+  }
+})
+
+router.get('/me', async (req, res) => {
+  try {
+    const token = req.cookies.token;
+    if(!token) {
+      return res.status(401).json({message: 'Unauthorized'})
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET)
+    
+
+  } catch (error) {
+    console.error(error)
   }
 })
 
