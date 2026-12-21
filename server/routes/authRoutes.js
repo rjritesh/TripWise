@@ -117,16 +117,27 @@ router.post('/login', async (req, res) => {
 
 router.get('/me', async (req, res) => {
   try {
-    const token = req.cookies.token;
-    if(!token) {
-      return res.status(401).json({message: 'Unauthorized'})
+    const token = req.cookies.token
+    if (!token) {
+      return res.status(401).json({ message: 'Unauthorized' })
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
-    
+    const user = await User.findById(decoded.userId)
 
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' })
+    }
+
+    return res.status(200).json({
+      name: user.name,
+      emailId: user.emailId
+    })
   } catch (error) {
     console.error(error)
+    return res.status(500).json({
+      message: 'Something went wrong'
+    })
   }
 })
 
