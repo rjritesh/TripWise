@@ -3,8 +3,11 @@ const validator = require('validator')
 const bcrypt = require('bcryptjs')
 const User = require('../models/User')
 const jwt = require('jsonwebtoken')
+const authMiddleware = require('../middleware/authMiddleware')
+
 const router = express.Router()
 
+// Signup API
 router.post('/signup', async (req, res) => {
   try {
     // Check required fields
@@ -52,6 +55,7 @@ router.post('/signup', async (req, res) => {
     return res.status(201).json({
       message: 'Signup successful'
     })
+
   } catch (error) {
     console.error(error)
 
@@ -61,6 +65,7 @@ router.post('/signup', async (req, res) => {
   }
 })
 
+// Login API
 router.post('/login', async (req, res) => {
   try {
     if (!req.body.emailId || !req.body.password) {
@@ -68,33 +73,42 @@ router.post('/login', async (req, res) => {
         message: 'Required fields are missing'
       })
     }
+
     if (!validator.isEmail(req.body.emailId)) {
       return res.status(400).json({
         message: 'Email is not valid'
       })
     }
-    const existingUser = await User.findOne({ emailId: req.body.emailId })
+
+    const existingUser = await User.findOne({
+      emailId: req.body.emailId
+    })
+
     if (!existingUser) {
       return res.status(404).json({
         message: 'User not found'
       })
     }
+
     const isPasswordValid = await bcrypt.compare(
       req.body.password,
       existingUser.password
     )
+
     if (!isPasswordValid) {
       return res.status(401).json({
         message: 'Invalid password'
       })
     }
 
+    // Generate JWT
     const token = jwt.sign(
       { userId: existingUser._id },
       process.env.JWT_SECRET,
       { expiresIn: '1h' }
     )
 
+    // Store JWT in HTTP-only cookie
     res.cookie('token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -104,36 +118,37 @@ router.post('/login', async (req, res) => {
     })
 
     return res.status(200).json({
-      message: 'Login successful',
+      message: 'Login successful'
     })
+
   } catch (error) {
     console.error(error)
+
     return res.status(500).json({
       message: 'Something went wrong'
     })
   }
 })
 
-router.get('/me', async (req, res) => {
+// Get authenticated user
+router.get('/me', authMiddleware, async (req, res) => {
   try {
-    const token = req.cookies.token
-    if (!token) {
-      return res.status(401).json({ message: 'Unauthorized' })
-    }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET)
-    const user = await User.findById(decoded.userId)
+    const user = await User.findById(req.userId)
 
     if (!user) {
-      return res.status(401).json({ message: 'User not found' })
+      return res.status(401).json({
+        message: 'User not found'
+      })
     }
 
     return res.status(200).json({
       name: user.name,
       emailId: user.emailId
     })
+
   } catch (error) {
     console.error(error)
+
     return res.status(500).json({
       message: 'Something went wrong'
     })
