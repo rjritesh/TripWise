@@ -105,7 +105,6 @@ router.post('/login', async (req, res) => {
 
     return res.status(200).json({
       message: 'Login successful',
-      token: token
     })
   } catch (error) {
     console.error(error)
@@ -126,7 +125,7 @@ router.get('/me', async (req, res) => {
     const user = await User.findById(decoded.userId)
 
     if (!user) {
-      return res.status(404).json({ message: 'User not found' })
+      return res.status(401).json({ message: 'User not found' })
     }
 
     return res.status(200).json({
