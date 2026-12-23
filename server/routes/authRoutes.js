@@ -155,4 +155,27 @@ router.get('/me', authMiddleware, async (req, res) => {
   }
 })
 
+
+router.post('/logout', (req, res) => {
+  try {
+    res.clearCookie('token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/'
+    })
+
+    return res.status(200).json({
+      message: 'Logout successful'
+    })
+
+  } catch (error) {
+    console.error(error)
+
+    return res.status(500).json({
+      message: 'Something went wrong'
+    })
+  }
+})
+
 module.exports = router
