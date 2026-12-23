@@ -5,7 +5,10 @@ const cookieParser = require('cookie-parser')
 require('dotenv').config()
 
 const app = express()
-app.use(cors())
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+}))
 app.use(express.json());
 app.use(cookieParser());
 
@@ -13,6 +16,7 @@ const authRouter = require('./routes/authRoutes')
 
 app.use('/api/auth', authRouter)
 app.use('/api/login', authRouter)
+app.use('/api/logout', authRouter)
 
 app.get('/', (req, res) => {
   res.send('Backend server is running')
