@@ -1,11 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { X, Plane, Eye, EyeOff } from "lucide-react";
 
 const Login = ({ setIsAuthOpen, setIsSignUp, isSignUp }) => {
-  const [showPassword, setShowPassword] = React.useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = React.useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [ formInput, setFormInput] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: ""
+  })
   const navigate = useNavigate();
 
   const handleClose = () => {
@@ -104,9 +110,18 @@ const Login = ({ setIsAuthOpen, setIsSignUp, isSignUp }) => {
 
                 <input
                   type="text"
+                  value={formInput.name}
                   placeholder="Enter your full name"
                   className="w-full rounded-xl border border-[#dce5eb] bg-[#F5F7F8] px-4 py-3 text-sm text-[#172936] outline-none transition focus:border-[#718B9B] focus:ring-2 focus:ring-[#718B9B]/20"
+                onChange={(e)=>{
+                  setFormInput({
+                    ...formInput, 
+                    name: e.target.value
+                  })
+                  
+                }}
                 />
+
               </div>
             )}
 
